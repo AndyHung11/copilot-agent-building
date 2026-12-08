@@ -78,6 +78,7 @@ def main():
     paths = subprocess.check_output(
         ["git", "ls-files", "-z", "--", "*.html"], cwd=ROOT
     ).decode("utf-8").strip("\0").split("\0")
+    paths = [path for path in paths if not re.fullmatch(r"google[0-9a-f]{16}\.html", path, re.I)]
     groups = translations(paths)
     for path in sorted(paths):
         file = ROOT / path
